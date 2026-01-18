@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management API - Test Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .api-section {
+            margin-bottom: 25px;
+        }
+
+        .api-section h3 {
+            color: #444;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn-get {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-post {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-put {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .response-section {
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .response-section h4 {
+            color: #374151;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .response-content {
+            background: #1f2937;
+            color: #10b981;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .status-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .loading {
+            color: #667eea;
+            font-style: italic;
+        }
+
+        .api-url {
+            background: #f3f4f6;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #4b5563;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Student Management API</h1>
+            <p>Giao diện Test API - Clean Architecture Demo</p>
+        </div>
+
+        <div class="main-content">
+            <!-- CLASSES SECTION -->
+            <div class="card">
+                <h2>📚 Quản lý Lớp học</h2>
+                
+                <!-- GET All Classes -->
+                <div class="api-section">
+                    <h3>Lấy danh sách lớp</h3>
+                    <div class="api-url">GET /api/classes</div>
+                    <button class="btn-get" onclick="getAllClasses()">
+                        📋 Lấy tất cả lớp
+                    </button>
+                </div>
+
+                <!-- GET Class by ID -->
+                <div class="api-section">
+                    <h3>Lấy chi tiết lớp</h3>
+                    <div class="api-url">GET /api/classes/{id}</div>
+                    <div class="form-group">
+                        <input type="number" id="classId" placeholder="Nhập ID lớp (VD: 1)" min="1">
+                    </div>
+                    <button class="btn-get" onclick="getClassById()">
+                        🔍 Xem chi tiết lớp
+                    </button>
+                </div>
+
+                <!-- POST Create Class -->
+                <div class="api-section">
+                    <h3>Tạo lớp mới</h3>
+                    <div class="api-url">POST /api/classes</div>
+                    <div class="form-group">
+                        <label>Tên lớp:</label>
+                        <input type="text" id="className" placeholder="VD: Lớp C3">
+                    </div>
+                    <div class="form-group">
+                        <label>Mô tả:</label>
+                        <textarea id="classDescription" rows="2" placeholder="VD: Lớp học Full-stack"></textarea>
+                    </div>
+                    <button class="btn-post" onclick="createClass()">
+                        ➕ Tạo lớp mới
+                    </button>
+                </div>
+
+                <!-- Response for Classes -->
+                <div class="response-section">
+                    <h4>📤 Kết quả:</h4>
+                    <div id="classResponse" class="response-content">Chưa có dữ liệu...</div>
+                </div>
+            </div>
+
+            <!-- STUDENTS SECTION -->
+            <div class="card">
+                <h2>👨‍🎓 Quản lý Sinh viên</h2>
+                
+                <!-- GET All Students -->
+                <div class="api-section">
+                    <h3>Lấy danh sách sinh viên</h3>
+                    <div class="api-url">GET /api/students</div>
+                    <button class="btn-get" onclick="getAllStudents()">
+                        📋 Lấy tất cả sinh viên
+                    </button>
+                </div>
+
+                <!-- GET Student by ID -->
+                <div class="api-section">
+                    <h3>Lấy chi tiết sinh viên</h3>
+                    <div class="api-url">GET /api/students/{id}</div>
+                    <div class="form-group">
+                        <input type="number" id="studentId" placeholder="Nhập ID sinh viên (VD: 1)" min="1">
+                    </div>
+                    <button class="btn-get" onclick="getStudentById()">
+                        🔍 Xem chi tiết sinh viên
+                    </button>
+                </div>
+
+                <!-- POST Create Student -->
+                <div class="api-section">
+                    <h3>Tạo sinh viên mới</h3>
+                    <div class="api-url">POST /api/students</div>
+                    <div class="form-group">
+                        <label>Họ tên:</label>
+                        <input type="text" id="studentName" placeholder="VD: Nguyễn Văn A">
+                    </div>
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" id="studentEmail" placeholder="VD: nva@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Ngày sinh:</label>
+                        <input type="date" id="studentDob">
+                    </div>
+                    <div class="form-group">
+                        <label>ID Lớp:</label>
+                        <input type="number" id="studentClassId" placeholder="VD: 1" min="1">
+                    </div>
+                    <button class="btn-post" onclick="createStudent()">
+                        ➕ Tạo sinh viên mới
+                    </button>
+                </div>
+
+                <!-- PUT Update Student -->
+                <div class="api-section">
+                    <h3>Cập nhật sinh viên</h3>
+                    <div class="api-url">PUT /api/students/{id}</div>
+                    <div class="form-group">
+                        <label>ID sinh viên cần cập nhật:</label>
+                        <input type="number" id="updateStudentId" placeholder="VD: 1" min="1">
+                    </div>
+                    <button class="btn-put" onclick="updateStudent()">
+                        ✏️ Cập nhật
+                    </button>
+                </div>
+
+                <!-- DELETE Student -->
+                <div class="api-section">
+                    <h3>Xóa sinh viên</h3>
+                    <div class="api-url">DELETE /api/students/{id}</div>
+                    <div class="form-group">
+                        <input type="number" id="deleteStudentId" placeholder="Nhập ID sinh viên cần xóa" min="1">
+                    </div>
+                    <button class="btn-delete" onclick="deleteStudent()">
+                        🗑️ Xóa sinh viên
+                    </button>
+                </div>
+
+                <!-- Response for Students -->
+                <div class="response-section">
+                    <h4>📤 Kết quả:</h4>
+                    <div id="studentResponse" class="response-content">Chưa có dữ liệu...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5117/api';
+
+        function displayResponse(elementId, data, status) {
+            const element = document.getElementById(elementId);
+            const statusClass = status >= 200 && status < 300 ? 'status-success' : 'status-error';
+            const statusText = status >= 200 && status < 300 ? 'Thành công' : 'Lỗi';
+            
+            element.innerHTML = `
+                <span class="status-badge ${statusClass}">
+                    ${statusText} - HTTP ${status}
+                </span><br>
+                ${JSON.stringify(data, null, 2)}
+            `;
+        }
+
+        function displayLoading(elementId) {
+            document.getElementById(elementId).innerHTML = '<span class="loading">⏳ Đang xử lý...</span>';
+        }
+
+        function displayError(elementId, error) {
+            document.getElementById(elementId).innerHTML = `
+                <span class="status-badge status-error">Lỗi</span><br>
+                ${error.message}
+            `;
+        }
+
+        // CLASSES API
+        async function getAllClasses() {
+            displayLoading('classResponse');
+            try {
+                const response = await fetch(`${API_BASE}/classes`);
+                const data = await response.json();
+                displayResponse('classResponse', data, response.status);
+            } catch (error) {
+                displayError('classResponse', error);
+            }
+        }
+
+        async function getClassById() {
+            const id = document.getElementById('classId').value;
+            if (!id) {
+                alert('Vui lòng nhập ID lớp');
+                return;
+            }
+            displayLoading('classResponse');
+            try {
+                const response = await fetch(`${API_BASE}/classes/${id}`);
+                const data = await response.json();
+                displayResponse('classResponse', data, response.status);
+            } catch (error) {
+                displayError('classResponse', error);
+            }
+        }
+
+        async function createClass() {
+            const name = document.getElementById('className').value;
+            const description = document.getElementById('classDescription').value;
+            
+            if (!name) {
+                alert('Vui lòng nhập tên lớp');
+                return;
+            }
+
+            displayLoading('classResponse');
+            try {
+                const response = await fetch(`${API_BASE}/classes`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, description })
+                });
+                const data = await response.json();
+                displayResponse('classResponse', data, response.status);
+                
+                if (response.ok) {
+                    document.getElementById('className').value = '';
+                    document.getElementById('classDescription').value = '';
+                }
+            } catch (error) {
+                displayError('classResponse', error);
+            }
+        }
+
+        // STUDENTS API
+        async function getAllStudents() {
+            displayLoading('studentResponse');
+            try {
+                const response = await fetch(`${API_BASE}/students`);
+                const data = await response.json();
+                displayResponse('studentResponse', data, response.status);
+            } catch (error) {
+                displayError('studentResponse', error);
+            }
+        }
+
+        async function getStudentById() {
+            const id = document.getElementById('studentId').value;
+            if (!id) {
+                alert('Vui lòng nhập ID sinh viên');
+                return;
+            }
+            displayLoading('studentResponse');
+            try {
+                const response = await fetch(`${API_BASE}/students/${id}`);
+                const data = await response.json();
+                displayResponse('studentResponse', data, response.status);
+            } catch (error) {
+                displayError('studentResponse', error);
+            }
+        }
+
+        async function createStudent() {
+            const fullName = document.getElementById('studentName').value;
+            const email = document.getElementById('studentEmail').value;
+            const dateOfBirth = document.getElementById('studentDob').value;
+            const classId = parseInt(document.getElementById('studentClassId').value);
+
+            if (!fullName || !email || !dateOfBirth || !classId) {
+                alert('Vui lòng điền đầy đủ thông tin');
+                return;
+            }
+
+            displayLoading('studentResponse');
+            try {
+                const response = await fetch(`${API_BASE}/students`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ fullName, email, dateOfBirth, classId })
+                });
+                const data = await response.json();
+                displayResponse('studentResponse', data, response.status);
+                
+                if (response.ok) {
+                    document.getElementById('studentName').value = '';
+                    document.getElementById('studentEmail').value = '';
+                    document.getElementById('studentDob').value = '';
+                    document.getElementById('studentClassId').value = '';
+                }
+            } catch (error) {
+                displayError('studentResponse', error);
+            }
+        }
+
+        async function updateStudent() {
+            const id = document.getElementById('updateStudentId').value;
+            const fullName = document.getElementById('studentName').value;
+            const email = document.getElementById('studentEmail').value;
+            const dateOfBirth = document.getElementById('studentDob').value;
+            const classId = parseInt(document.getElementById('studentClassId').value);
+
+            if (!id || !fullName || !email || !dateOfBirth || !classId) {
+                alert('Vui lòng điền đầy đủ thông tin');
+                return;
+            }
+
+            displayLoading('studentResponse');
+            try {
+                const response = await fetch(`${API_BASE}/students/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ fullName, email, dateOfBirth, classId })
+                });
+                const data = await response.json();
+                displayResponse('studentResponse', data, response.status);
+            } catch (error) {
+                displayError('studentResponse', error);
+            }
+        }
+
+        async function deleteStudent() {
+            const id = document.getElementById('deleteStudentId').value;
+            if (!id) {
+                alert('Vui lòng nhập ID sinh viên cần xóa');
+                return;
+            }
+
+            if (!confirm(`Bạn có chắc muốn xóa sinh viên ID ${id}?`)) {
+                return;
+            }
+
+            displayLoading('studentResponse');
+            try {
+                const response = await fetch(`${API_BASE}/students/${id}`, {
+                    method: 'DELETE'
+                });
+                
+                if (response.status === 204) {
+                    displayResponse('studentResponse', { message: 'Xóa thành công!' }, 204);
+                } else {
+                    const data = await response.json();
+                    displayResponse('studentResponse', data, response.status);
+                }
+                
+                if (response.ok) {
+                    document.getElementById('deleteStudentId').value = '';
+                }
+            } catch (error) {
+                displayError('studentResponse', error);
+            }
+        }
+    </script>
+</body>
+</html>

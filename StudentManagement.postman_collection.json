@@ -1,0 +1,266 @@
+{
+  "info": {
+    "_postman_id": "student-management-api",
+    "name": "Student Management API",
+    "description": "API quản lý lớp học và sinh viên",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Classes",
+      "item": [
+        {
+          "name": "Get All Classes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5117/api/classes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5117",
+              "path": [
+                "api",
+                "classes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Class By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5117/api/classes/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5117",
+              "path": [
+                "api",
+                "classes",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Class",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Lớp C3\",\n  \"description\": \"Lớp học DevOps\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5117/api/classes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5117",
+              "path": [
+                "api",
+                "classes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Class",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Lớp A1 - Updated\",\n  \"description\": \"Lớp học backend nâng cao\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5117/api/classes/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5117",
+              "path": [
+                "api",
+                "classes",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Class",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5117/api/classes/3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5117",
+              "path": [
+                "api",
+                "classes",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Get All Students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5117/api/students",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5117",
+              "path": [
+                "api",
+                "students"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Student By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5117/api/students/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5117",
+              "path": [
+                "api",
+                "students",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Phạm Văn D\",\n  \"email\": \"pvd@example.com\",\n  \"dateOfBirth\": \"2003-07-10\",\n  \"classId\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5117/api/students",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5117",
+              "path": [
+                "api",
+                "students"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Nguyễn Văn A - Updated\",\n  \"email\": \"nva.updated@example.com\",\n  \"dateOfBirth\": \"2000-01-01\",\n  \"classId\": 2\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5117/api/students/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5117",
+              "path": [
+                "api",
+                "students",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5117/api/students/3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5117",
+              "path": [
+                "api",
+                "students",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
